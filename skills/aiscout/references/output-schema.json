@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AiscoutReport",
+  "description": "System scan results produced by aiscout --json",
+  "type": "object",
+  "properties": {
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "gpuName": { "type": ["string", "null"] },
+        "driverVersion": { "type": ["string", "null"] },
+        "totalVram": { "type": ["string", "null"] },
+        "available": { "type": "boolean" }
+      },
+      "required": ["available"]
+    },
+    "runtimes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "path": { "type": "string" },
+          "port": { "type": "integer" },
+          "status": { "type": "string" },
+          "details": { "type": "string" }
+        },
+        "required": ["id", "name", "category", "path", "port", "status"]
+      }
+    },
+    "assistants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "path": { "type": "string" },
+          "details": { "type": "string" }
+        },
+        "required": ["id", "name", "type", "path"]
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "framework": { "type": "string" },
+          "path": { "type": "string" },
+          "description": { "type": "string" },
+          "isBuiltin": { "type": "boolean" }
+        },
+        "required": ["id", "name", "framework", "path"]
+      }
+    },
+    "modelCaches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "path": { "type": "string" },
+          "sizeBytes": { "type": "number" },
+          "formattedSize": { "type": "string" },
+          "modelCount": { "type": "integer" },
+          "models": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "required": ["id", "name", "path", "sizeBytes", "formattedSize", "modelCount", "models"]
+      }
+    },
+    "envKeys": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "totalModelBytes": { "type": "number" },
+    "totalModelFormatted": { "type": "string" },
+    "scanDurationMs": { "type": "integer" }
+  },
+  "required": [
+    "hardware",
+    "runtimes",
+    "assistants",
+    "skills",
+    "modelCaches",
+    "envKeys",
+    "totalModelBytes",
+    "totalModelFormatted",
+    "scanDurationMs"
+  ]
+}

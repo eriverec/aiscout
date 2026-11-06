@@ -1,0 +1,47 @@
+{
+  "name": "aiscout",
+  "version": "1.0.1",
+  "description": "Ultra-fast modern CLI to discover AI runtimes, models, skills, assistants, and caches on Windows.",
+  "type": "module",
+  "bin": {
+    "aiscout": "dist/index.js",
+    "ai-scout": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build",
+    "dev": "tsup --watch",
+    "start": "node dist/index.js",
+    "pack:skill": "powershell -Command \"Compress-Archive -Path skills/aiscout -DestinationPath aiscout-skill.zip -Force\""
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai",
+    "ollama",
+    "lmstudio",
+    "skills",
+    "scanner",
+    "astro",
+    "cli",
+    "windows",
+    "huggingface",
+    "models"
+  ],
+  "author": "eriveraec",
+  "license": "MIT",
+  "dependencies": {
+    "@clack/prompts": "^0.11.0",
+    "commander": "^14.0.3",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.9",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}
